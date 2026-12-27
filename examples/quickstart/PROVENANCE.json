@@ -1,0 +1,102 @@
+{
+  "method": "Python functions selected by AST, docstrings and comments omitted, formatting regenerated, imports isolated and memory methods placed on Similarity. Shared UI files and notices are recorded at repository root.",
+  "sources": [
+    {
+      "component": "sentinel-core",
+      "path": "src/core/core/model/entity_utils.py",
+      "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+      "source_sha256": "713748c3acc9927bd1411b2d5e719a19f9ef735ff21984e27645637ce56d9d44",
+      "destination": "historical/entities.py",
+      "symbol": "normalize_entity_name",
+      "lines": [
+        55,
+        107
+      ]
+    },
+    {
+      "component": "sentinel-natural-language-processing",
+      "path": "natural_language_processing/post_process.py",
+      "commit": "e7938d68b708e649a557abef044a07a0817621f1",
+      "source_sha256": "5ab6fd37f596711097bfdbe50d77f798390b4c375aad47feeea70016bc57ce08",
+      "destination": "historical/names.py",
+      "symbol": "normalize",
+      "lines": [
+        24,
+        27
+      ]
+    },
+    {
+      "component": "sentinel-natural-language-processing",
+      "path": "natural_language_processing/post_process.py",
+      "commit": "e7938d68b708e649a557abef044a07a0817621f1",
+      "source_sha256": "5ab6fd37f596711097bfdbe50d77f798390b4c375aad47feeea70016bc57ce08",
+      "destination": "historical/names.py",
+      "symbol": "tokenize_name",
+      "lines": [
+        30,
+        33
+      ]
+    },
+    {
+      "component": "sentinel-story-clustering",
+      "path": "story_clustering/post_optimization.py",
+      "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+      "source_sha256": "4103a8d963613547bb8de3813550cb6f9d58723fcc7f4637f457c05913624161",
+      "destination": "historical/clustering.py",
+      "symbol": "jaccard_similarity",
+      "lines": [
+        29,
+        35
+      ]
+    },
+    {
+      "component": "sentinel-core",
+      "path": "src/worker/worker/bots/event_memory_merge_bot.py",
+      "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+      "source_sha256": "82007c8553ab455a2a352be1e16152ad47e4355cbead0123b22f500bc6b7e4ed",
+      "destination": "historical/memory.py",
+      "symbol": "_entity_overlap",
+      "lines": [
+        873,
+        887
+      ]
+    },
+    {
+      "component": "sentinel-core",
+      "path": "src/worker/worker/bots/event_memory_merge_bot.py",
+      "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+      "source_sha256": "82007c8553ab455a2a352be1e16152ad47e4355cbead0123b22f500bc6b7e4ed",
+      "destination": "historical/memory.py",
+      "symbol": "_structured_entity_overlap",
+      "lines": [
+        890,
+        929
+      ]
+    },
+    {
+      "component": "sentinel-core",
+      "path": "src/worker/worker/bots/event_memory_merge_bot.py",
+      "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+      "source_sha256": "82007c8553ab455a2a352be1e16152ad47e4355cbead0123b22f500bc6b7e4ed",
+      "destination": "historical/memory.py",
+      "symbol": "_text_similarity",
+      "lines": [
+        813,
+        870
+      ]
+    },
+    {
+      "component": "sentinel-core",
+      "path": "src/worker/worker/bots/event_memory_merge_bot.py",
+      "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+      "source_sha256": "82007c8553ab455a2a352be1e16152ad47e4355cbead0123b22f500bc6b7e4ed",
+      "destination": "historical/memory.py",
+      "symbol": "_compute_time_overlap",
+      "lines": [
+        931,
+        995
+      ],
+      "adaptation": "Explicit timestamp branch only. Omit bucket and publication fallbacks and return zero on invalid input."
+    }
+  ]
+}

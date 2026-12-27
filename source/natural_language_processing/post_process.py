@@ -1,0 +1,320 @@
+import re
+import simplemma
+from collections import defaultdict
+DEMONYM_TO_COUNTRY_EN = {}
+DEMONYM_TO_COUNTRY_DE = {}
+
+def map_entity_types(entity_type: str) -> str:
+    # map entity types ORG, LOC, PER ->
+    # Organization, Location, Person resp.
+    entity_type_map = {"ORG": "Organization", "LOC": "Location", "PER": "Person"}
+    return entity_type_map.get(entity_type, entity_type)
+
+
+def normalize(s: str) -> str:
+    # remove whitespaces and cast to lowercase
+    # " Marty   Friedman"  -> "marty friedman"
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def tokenize_name(name: str) -> list[str]:
+    # split on whitespace and simple punctuation
+    # "ralf schumacher" -> ["ralf", "schumacher"]
+    return [t for t in re.split(r"[^\wÀ-ÖØ-öø-ÿ]+", name) if t]
+
+
+def normalize_de_demonym_form(word: str) -> str:
+    # map demonyms ending with -isch to base form
+    # e.g. schweizerischen -> schweizerisch, russischen -> russisch
+    # map demonyms with common endings to base form
+    # e.g. deutsche -> deutsch
+
+    DE_ISCH_INFLECTED_RE = re.compile(r"^(.*?isch)(e|er|en|em|es)$", flags=re.IGNORECASE)
+    if match := DE_ISCH_INFLECTED_RE.match(word):
+        return match[1]
+
+    DE_ADJ_ENDINGS = ("en", "er", "em", "es", "e")
+
+    return next(
+        (word[: -len(suf)] for suf in DE_ADJ_ENDINGS if word.endswith(suf)),
+        word,
+    )
+
+
+def map_demonym_to_country(entity: str) -> list[str] | None:
+    # nationality adjectives to country names
+    # e.g. russian -> Russia
+
+    if entity in DEMONYM_TO_COUNTRY_EN:
+        return DEMONYM_TO_COUNTRY_EN[entity]
+
+    if entity in DEMONYM_TO_COUNTRY_DE:
+        return DEMONYM_TO_COUNTRY_DE[entity]
+
+    normalized_entity = normalize_de_demonym_form(entity)
+    if normalized_entity in DEMONYM_TO_COUNTRY_DE:
+        return DEMONYM_TO_COUNTRY_DE[normalized_entity]
+
+    if entity.endswith("en"):
+        cand = f"{entity[:-2]}e"
+        if cand in DEMONYM_TO_COUNTRY_DE:
+            return DEMONYM_TO_COUNTRY_DE[cand]
+
+    if entity.endswith("innen"):
+        cand = entity[: -len("innen")]
+        if cand in DEMONYM_TO_COUNTRY_DE:
+            return DEMONYM_TO_COUNTRY_DE[cand]
+        stem = cand[:-2] if cand.endswith("er") else cand
+        adj = (stem[:-1] if stem.endswith("i") else stem) + "isch"
+        if adj in DEMONYM_TO_COUNTRY_DE:
+            return DEMONYM_TO_COUNTRY_DE[adj]
+
+    if entity.endswith("er"):
+        stem = entity[:-2]
+        if stem in DEMONYM_TO_COUNTRY_DE:
+            return DEMONYM_TO_COUNTRY_DE[stem]
+        adj = (stem[:-1] if stem.endswith("i") else stem) + "isch"
+        if adj in DEMONYM_TO_COUNTRY_DE:
+            return DEMONYM_TO_COUNTRY_DE[adj]
+
+    return None
+
+
+
+
+
+
+def remove_leading_trailing_punctuation(entities: list[dict]) -> list[dict]:
+    cleaned_entities = []
+    for entity in entities:
+        clean_entity_text = re.sub(r"(^[\s.,!;?]+|[\s.,!;?]+$)", "", entity["text"], flags=re.UNICODE)
+        cleaned_entities.append({**entity, "text": clean_entity_text})
+    return cleaned_entities
+
+
+def deduplication(entities: list[dict]) -> list[dict]:
+    # remove duplicates with different casing from same category
+    unique = {}
+    for e in entities:
+        key = (normalize(e["text"]), e["label"])
+        if key not in unique:
+            unique[key] = e
+        elif e["text"][0].isupper() and not unique[key]["text"][0].isupper():
+            unique[key] = e
+    return list(unique.values())
+
+
+def drop_demonyms(entities: list[dict]) -> list[dict]:
+    # if both a country name and its demonym exist (e.g. Russia and russian)
+    # -> keep only country name
+
+    texts = {normalize(e["text"]) for e in entities}
+    to_drop_idcs = set()
+    for e in entities:
+        if e.get("label") != "Location":
+            continue
+        ent_txt = normalize(e["text"])
+        if country_candidates := map_demonym_to_country(ent_txt):
+            if any(country in texts for country in country_candidates):
+                to_drop_idcs.add(id(e))
+
+    return [e for e in entities if id(e) not in to_drop_idcs]
+
+
+def deduplicate_persons(entities: list[dict]) -> list[dict]:
+    # if a person is mentioned twice in a text (e.g. Willem Defoe & Defoe)
+    # -> drop the entity with only the last name
+
+    persons = [e for e in entities if e["label"] == "Person"]
+    single_word_list = []
+    multi_word_list = []
+
+    # split persons into single-word and multi-word (e.g. "Defoe" & "Willem Defoe")
+    for p in persons:
+        tokens = tokenize_name(normalize(p["text"]))
+        if len(tokens) >= 2:
+            multi_word_list.append((p, tokens))
+        else:
+            single_word_list.append((p, tokens))
+
+    to_drop_idcs = set()
+
+    # for each single-word entity, check if it is contained in any of the multi-word entities
+    for single_word_entity, single_word_tokens in single_word_list:
+        s = single_word_tokens[0] if single_word_tokens else ""
+        if not s:
+            continue
+        for _, multi_tokens in multi_word_list:
+            if any(t == s for t in multi_tokens):
+                to_drop_idcs.add(id(single_word_entity))
+                break
+    return [e for e in entities if id(e) not in to_drop_idcs]
+
+
+def deduplicate_by_lemma(entities: list[dict], text: str) -> list[dict]:
+    # check if multiple entities of the same "label" share the same lemma
+    # if yes, and the lemma is also in the text use the lemmatized form
+    # otherwise keep the shortest entity
+    # e.g.: LEDs -> LED, mouse & mice -> mouse, Palästen & Paläste -> Paläste (if Palast not in text)
+
+    duplicate_candidates = defaultdict(list)
+    cleaned_entities = []
+
+    # group entities by label and lemma
+    for entity in entities:
+        entity_text = entity["text"]
+
+        # need to tokenize entity, because simplemma cannot handle multi-word entities (e.g. "apple stores")
+        lemma = " ".join([simplemma.lemmatize(token, lang=("de", "en")) for token in tokenize_name(entity_text)])
+        duplicate_candidates[(lemma, entity["label"])].append(entity)
+
+    for (lemma, _), duplicate_entities in duplicate_candidates.items():
+        if len(duplicate_entities) == 1:
+            entity = duplicate_entities[0]
+        else:
+            entity = min(duplicate_entities, key=lambda entity: len(entity["text"]))
+
+        if lemma in text:
+            cleaned_entities.append({**entity, "text": lemma})
+        else:
+            cleaned_entities.append(entity)
+
+    return cleaned_entities
+
+
+
+
+# ── Junk person suppression (Step 7) ─────────────────────────────────────────
+# Generic roles/descriptors extracted as Person by GLiNER. Not named entities.
+# Mirrors the downstream filter in entity_manager.py but catches them at source.
+_JUNK_PERSONS = frozenset({
+    "president", "minister", "officials", "official", "spokesman",
+    "spokesperson", "reporter", "journalist", "analyst", "ambassador",
+    "governor", "general", "commander", "captain", "pilot", "driver",
+    "victim", "suspect", "defendant", "crew member", "soldiers",
+    "civilians", "residents", "police", "protesters", "sources",
+    "witnesses", "witness", "correspondent", "editor", "anchor",
+    "moderator", "host", "expert", "advisor", "adviser", "aide",
+    "delegate", "envoy", "negotiator", "mediator", "volunteer",
+})
+
+
+def drop_junk_persons(entities: list[dict]) -> list[dict]:
+    """Drop generic role descriptors extracted as Person entities.
+
+    Filters:
+        - Exact match against _JUNK_PERSONS frozenset (case-insensitive)
+        - Single-character or 2-char fragments ("I", "Я", "PM")
+        - Names starting with digits ("31-year-old man")
+
+    Only filters entities with label "Person". Other types pass through unchanged.
+    """
+    def _is_junk(entity: dict) -> bool:
+        if entity.get("label") != "Person":
+            return False
+        text = entity.get("text", "").strip()
+        if not text:
+            return True
+        lower = text.lower()
+        if lower in _JUNK_PERSONS:
+            return True
+        if len(text) <= 2:
+            return True
+        if text[0].isdigit():
+            return True
+        return False
+
+    return [e for e in entities if not _is_junk(e)]
+
+
+# ── Generic organisation suppression (Step 8) ────────────────────────────────
+# Single-word or unqualified government bodies that are too vague to be useful
+# without country context. "Army" alone tells the analyst nothing.
+_GENERIC_ORGS = frozenset({
+    "army", "navy", "air force", "police", "military", "militia",
+    "parliament", "congress", "senate", "court", "embassy",
+    "government", "federal government", "cabinet", "council",
+    "committee", "commission", "agency", "authority", "bureau",
+    "department", "office", "ministry", "opposition", "coalition",
+    "resistance", "national guard",
+    # Ambiguous single letters/words
+    "x", "max", "мах", "it", "the", "mr", "a", "i",
+})
+
+
+def drop_generic_orgs(entities: list[dict]) -> list[dict]:
+    """Drop generic unqualified organisation names.
+
+    Filters:
+        - Exact match against _GENERIC_ORGS frozenset (case-insensitive)
+        - Only filters entities with label "Organization"
+
+    These terms are too vague without country context (e.g., "Army" alone
+    is not useful; "Ukrainian Army" is). News agencies should be filtered
+    at entity_manager level where claimant attribution is tracked.
+    """
+    def _is_generic(entity: dict) -> bool:
+        if entity.get("label") != "Organization":
+            return False
+        return entity.get("text", "").strip().lower() in _GENERIC_ORGS
+
+    return [e for e in entities if not _is_generic(e)]
+
+
+# ── Russian common noun blocklist (Step 9) ───────────────────────────────────
+_RUSSIAN_NOISE_PERSONS = frozenset({
+    "мужчина", "женщина", "президент", "министр", "источник",
+    "депутат", "чиновник", "военный", "офицер", "солдат",
+    "свидетель", "жертва", "подозреваемый", "эксперт",
+})
+
+_RUSSIAN_NOISE_ORGS = frozenset({
+    "ракеты", "ракет", "ракетами", "баллистических ракет",
+    "нефть", "нефти", "оружием", "оружие",
+    "беспилотников", "дронов", "автомобиля", "автомобиль",
+    "ядерное оружие", "ядерного оружия",
+    "полиция", "правительство", "правительства",
+    "противник", "ворог",
+    "запад", "восток",
+    "тасс", "риа новости", "иносми", "москва 24",
+    "белрусинфо", "радіо свобода", "рбк",
+    "вконтакте", "телеграм",
+})
+
+
+def drop_russian_noise(entities: list[dict]) -> list[dict]:
+    """Drop Russian common nouns and source names misclassified as entities."""
+    result = []
+    for entity in entities:
+        normalized = entity.get("text", "").strip().lower()
+        if entity.get("label") == "Person" and normalized in _RUSSIAN_NOISE_PERSONS:
+            continue
+        if entity.get("label") == "Organization" and normalized in _RUSSIAN_NOISE_ORGS:
+            continue
+        result.append(entity)
+    return result
+
+
+def is_entity_allowed(entity_type: str, allowed_entities: list[str]) -> bool:
+    """Check if an entity type is in the allowed entities list."""
+    return entity_type in allowed_entities
+
+
+
+
+def clean_entities(entities: list[dict], text: str) -> list[dict[str, str]]:
+    cleaned_ents = [{**e, "idx": e.get("idx", id(e))} for e in entities if e.get("text", "").strip()]
+
+    cleaned_ents = remove_leading_trailing_punctuation(cleaned_ents)
+    cleaned_ents = deduplication(cleaned_ents)
+    cleaned_ents = drop_demonyms(cleaned_ents)
+    cleaned_ents = deduplicate_persons(cleaned_ents)
+    cleaned_ents = deduplicate_by_lemma(cleaned_ents, text)
+    # Offline review omits remote entity linking.
+    cleaned_ents = drop_junk_persons(cleaned_ents)
+    cleaned_ents = drop_generic_orgs(cleaned_ents)  # Step 8: generic orgs
+    cleaned_ents = drop_russian_noise(cleaned_ents)  # Step 9: Russian noise
+
+    # return the cleaned entities in their original form
+    keep = {e["idx"] for e in cleaned_ents}
+    return [e for e in entities if e.get("idx", id(e)) in keep]

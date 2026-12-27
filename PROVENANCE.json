@@ -1,0 +1,416 @@
+[
+  {
+    "component": "sentinel-core",
+    "path": "LICENSE.md",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "844852f1df43b79519e06c0d5e8bb5d5a937f4aad7df46cd68f934628020a0df",
+    "destination": "notices/sentinel-core.md",
+    "lines": 33,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-natural-language-processing",
+    "path": "LICENSE.md",
+    "commit": "e7938d68b708e649a557abef044a07a0817621f1",
+    "original_sha256": "844852f1df43b79519e06c0d5e8bb5d5a937f4aad7df46cd68f934628020a0df",
+    "destination": "notices/sentinel-natural-language-processing.md",
+    "lines": 33,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "LICENSE.md",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "844852f1df43b79519e06c0d5e8bb5d5a937f4aad7df46cd68f934628020a0df",
+    "destination": "notices/sentinel-story-clustering.md",
+    "lines": 33,
+    "change": "unchanged"
+  },
+  {
+    "component": "atlas-web-app",
+    "path": "LICENSE",
+    "commit": "a260646317e6082e71462c36804033db0f4bf882",
+    "original_sha256": "1f6303c036c61c4287bde02d5e3f00c881fbb749effc6670e0b90e41ec7b3ad5",
+    "destination": "notices/atlas-web-app.md",
+    "lines": 21,
+    "change": "unchanged"
+  },
+  {
+    "component": "atlas-globe-app",
+    "path": "LICENSE",
+    "commit": "96f908fb3174bd7d0854345dbb2daf4815ba43d6",
+    "original_sha256": "1f6303c036c61c4287bde02d5e3f00c881fbb749effc6670e0b90e41ec7b3ad5",
+    "destination": "notices/atlas-globe-app.md",
+    "lines": 21,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "story_clustering/online_clustering.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "832244153a6f5a610b61aa5cb0da9dfcca2aefae9351542d7a979cc1d39c57e9",
+    "destination": "source/story_clustering/online_clustering.py",
+    "lines": 481,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "story_clustering/post_optimization.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "4103a8d963613547bb8de3813550cb6f9d58723fcc7f4637f457c05913624161",
+    "destination": "source/story_clustering/post_optimization.py",
+    "lines": 710,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "story_clustering/item_level.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "2f770c99c9c4091807b64dfbb6bc9c3bee6cf78cfea46702001dfaa9e4623ec3",
+    "destination": "source/story_clustering/item_level.py",
+    "lines": 420,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "story_clustering/__init__.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "destination": "source/story_clustering/__init__.py",
+    "lines": 0,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "story_clustering/keyword_extraction.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "184606b07abd26165f65b027f0e9216fe87c55f6bf2b4c1d637fb1a6dea51c11",
+    "destination": "source/story_clustering/keyword_extraction.py",
+    "lines": 371,
+    "change": "Respect explicit empty vocabulary and skip vocabulary ranking for zero vectors. Both cases failed existing tests before patch."
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "tests/test_fast_cluster_merger.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "1674566b49bde7a4af7ff5e4653ad8593f50157d8a2fd3897ea868c88eb4c16d",
+    "destination": "source/tests/test_fast_cluster_merger.py",
+    "lines": 722,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "tests/test_fast_merger.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "0fcd689217f47f8f37066c0b06c67ef33aa5be8cf9ff6db694e59e534d2bd481",
+    "destination": "source/tests/test_fast_merger.py",
+    "lines": 307,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "tests/test_keyword_extraction.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "b80994bb768779ad1131b8f019f1caa99d1475b185a1bee56ca9e24ae3fc0943",
+    "destination": "source/tests/test_keyword_extraction.py",
+    "lines": 383,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/bots/time_bucket.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "9b92a7df7751ae5ffeb59858c31b0436a4162e0845c54d02f5c20136e560a52a",
+    "destination": "source/worker/bots/time_bucket.py",
+    "lines": 294,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/core/model/entity_utils.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "713748c3acc9927bd1411b2d5e719a19f9ef735ff21984e27645637ce56d9d44",
+    "destination": "source/core/model/entity_utils.py",
+    "lines": 141,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/tests/bots/test_time_bucket.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "afb1c0133c3cbd97b2c46fee4230a8139a1946541df69bd389316f5d53badce1",
+    "destination": "source/tests/test_time_bucket.py",
+    "lines": 595,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/tests/test_story_conflict.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "1b9e4262da35fcce9bd9047fda9739671a6d87fe923be9ebf089eeb5b4801a0c",
+    "destination": "source/tests/test_story_conflict.py",
+    "lines": 89,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/core/model/news_item_conflict.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "599a934ea2b3e3c8f4a65827bf5d2f327aa5fd5d48222258b2f5381b011d6dc7",
+    "destination": "source/core/model/news_item_conflict.py",
+    "lines": 232,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/core/model/story_conflict.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "577f09cc099ee212a2c06d4bb1525474ff32880483fb4d0dda55d3fd5fa6a4cd",
+    "destination": "source/core/model/story_conflict.py",
+    "lines": 103,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/core/model/news_item.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "85224b0fc8408a960229fd7b04760311b068b0261fa549f2f0770b1e3fa89ecb",
+    "destination": "reference/core/core/model/news_item.py",
+    "lines": 380,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/core/model/news_item_tag.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "6fb8cfaacfaa65120b650ff565689d6f24f1e66da47efae404023e05a0a06929",
+    "destination": "reference/core/core/model/news_item_tag.py",
+    "lines": 166,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/core/model/news_item_attribute.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "79935536fc1f2779278d33269de51257863056772c665b393dd72995861de78c",
+    "destination": "reference/core/core/model/news_item_attribute.py",
+    "lines": 111,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/core/model/news_item_entity.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "3eeda0c36810c5c2cf9e8988766939c2f613d08a34b191afe5c72dd022f879cb",
+    "destination": "reference/core/core/model/news_item_entity.py",
+    "lines": 144,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/core/model/micro_cluster.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "9a9162f4f66c4ad44d427287373ba0d0f25984c566854e4d21ddade29a456424",
+    "destination": "reference/core/core/model/micro_cluster.py",
+    "lines": 561,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/models/models/assess.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "22614088490b5b284d83664d1814995bb020a0cb92fedda019d2331463812ca6",
+    "destination": "reference/models/models/assess.py",
+    "lines": 111,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/models/models/types.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "7b009d71f7e60c9fb33b2e53daa26759cb5797b3caf68c16bf3d87859c71caaa",
+    "destination": "reference/models/models/types.py",
+    "lines": 275,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/models/models/base.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "0815bf61caf00d27537be45bb335c28f8c909c75bce9fc526a2fc6eee56e06b1",
+    "destination": "reference/models/models/base.py",
+    "lines": 19,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/frontend/frontend/utils/form_data_parser.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "2e83d7059bfa18ab71c827ef9b81c440ad3e1679720748e73805d77cb17b75d1",
+    "destination": "reference/frontend/frontend/utils/form_data_parser.py",
+    "lines": 154,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/frontend/frontend/utils/validation_helpers.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "5e09c6fd9091519b13b671bb2f1d7f1ef32932d501a9ad6e138e3d313bdd13f9",
+    "destination": "reference/frontend/frontend/utils/validation_helpers.py",
+    "lines": 30,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/types.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "24f85edc27438047913e70778dff6928d84648d36bc5a3c228ff2c584f4efa76",
+    "destination": "source/worker/types.py",
+    "lines": 79,
+    "change": "Keep NewsItem intact. Omit unrelated HTTP product wrapper."
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/collectors/base_collector.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "bfc568ecd5bc5abe5ac0d66908f5edcff68b3b767c97886c8353bf7ae37a78ef",
+    "destination": "source/worker/collectors/base_collector.py",
+    "lines": 178,
+    "change": "Remove CoreApi construction, publishing and remote story methods. Pass regex flags by keyword to avoid the positional count bug."
+  },
+  {
+    "component": "sentinel-natural-language-processing",
+    "path": "natural_language_processing/post_process.py",
+    "commit": "e7938d68b708e649a557abef044a07a0817621f1",
+    "original_sha256": "5ab6fd37f596711097bfdbe50d77f798390b4c375aad47feeea70016bc57ce08",
+    "destination": "source/natural_language_processing/post_process.py",
+    "lines": 320,
+    "change": "Remove remote linking and coordinates. Empty optional demonym dictionaries. Keep normalization, lemmatization, deduplication and noise filters."
+  },
+  {
+    "component": "sentinel-natural-language-processing",
+    "path": "natural_language_processing/roberta.py",
+    "commit": "e7938d68b708e649a557abef044a07a0817621f1",
+    "original_sha256": "347140e2f7534355d32b4b9490c85f129e037cf7c7cab6b0dafea456e3a2569d",
+    "destination": "source/natural_language_processing/roberta.py",
+    "lines": 35,
+    "change": "Keep predict intact. Replace model loading and hardware selection with injected callable and local threshold."
+  },
+  {
+    "component": "sentinel-natural-language-processing",
+    "path": "natural_language_processing/roberta_german.py",
+    "commit": "e7938d68b708e649a557abef044a07a0817621f1",
+    "original_sha256": "cbbb514391571934b1d3df01bc1d225b16d70a1d18b4e849cde3523ae05f6691",
+    "destination": "source/natural_language_processing/roberta_german.py",
+    "lines": 35,
+    "change": "Keep predict intact. Replace model loading and hardware selection with injected callable and local threshold."
+  },
+  {
+    "component": "sentinel-natural-language-processing",
+    "path": "natural_language_processing/__init__.py",
+    "commit": "e7938d68b708e649a557abef044a07a0817621f1",
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "destination": "source/natural_language_processing/__init__.py",
+    "lines": 0,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-natural-language-processing",
+    "path": "tests/test_post_process.py",
+    "commit": "e7938d68b708e649a557abef044a07a0817621f1",
+    "original_sha256": "78f6c70b5b99b3c2c517f2e0cff16ba01e8487184ff47608d36cb8565de7651a",
+    "destination": "source/tests/test_post_process.py",
+    "lines": 223,
+    "change": "Select seven isolated synthetic/unit test functions. No API or external fixtures."
+  },
+  {
+    "component": "atlas-web-app",
+    "path": "app/newsroom/_components/templates/FrontPageTabloid.tsx",
+    "commit": "a260646317e6082e71462c36804033db0f4bf882",
+    "original_sha256": "0cc29a698d9cb63cc8730e9b1da57e71b903798f3425760ab0be2c8cc9e88c66",
+    "destination": "ui/FrontPageTabloid.tsx",
+    "lines": 215,
+    "change": "unchanged"
+  },
+  {
+    "component": "atlas-web-app",
+    "path": "app/contexts/ThemeContext.tsx",
+    "commit": "a260646317e6082e71462c36804033db0f4bf882",
+    "original_sha256": "ca3b4482480c7501d71ef82bc699db0651637deb1c8c6a84d152020381e71bfe",
+    "destination": "ui/ThemeContext.tsx",
+    "lines": 52,
+    "change": "unchanged"
+  },
+  {
+    "component": "atlas-web-app",
+    "path": "app/components/landing/SentinelPipeline.tsx",
+    "commit": "a260646317e6082e71462c36804033db0f4bf882",
+    "original_sha256": "a18e536d629d8a1b0ec5521a520f151a2f6b9a994b4cf3852a69dc07f4f45e19",
+    "destination": "ui/SentinelPipeline.tsx",
+    "lines": 67,
+    "change": "unchanged"
+  },
+  {
+    "component": "atlas-web-app",
+    "path": "lib/text/sanitize.ts",
+    "commit": "a260646317e6082e71462c36804033db0f4bf882",
+    "original_sha256": "8d130942727b5a97898a545892071dd0488adaa3a952fe0c9863fb62db7fdff7",
+    "destination": "ui/sanitize.ts",
+    "lines": 24,
+    "change": "unchanged"
+  },
+  {
+    "component": "atlas-globe-app",
+    "path": "lib/motion.ts",
+    "commit": "96f908fb3174bd7d0854345dbb2daf4815ba43d6",
+    "original_sha256": "545a02eb7c6c8ffb6db83bd68e3f20ce0012385dc3e95f90d34f4e328571d3ba",
+    "destination": "ui/motion.ts",
+    "lines": 27,
+    "change": "unchanged"
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/collectors/base_web_collector.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "c9536d634c044eb5ac14be1571e4523a9b7e9376ff9f835274270821b6ebeb40",
+    "destination": "source/worker/collectors/base_web_collector.py",
+    "lines": 23,
+    "change": "UTC parsing and URL cleanup only. Omit fetching and content retrieval."
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/collectors/rss_collector.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "487fd6e7a30ddc14a046e8e8822919a2b7b013191e1135e971b2a18d3e582f6e",
+    "destination": "source/worker/collectors/rss_collector.py",
+    "lines": 61,
+    "change": "Parsed entry adapter. Omit retrieval, remote enrichment, link rewriting, media handling and storage. Use dict and synthetic source defaults."
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/bots/wordlist_bot.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "3ab46c643b4121613fc21aa47fdffbdbbf269a906f06e4220941cff13a8f943a",
+    "destination": "source/worker/bots/wordlist_bot.py",
+    "lines": 32,
+    "change": "Keep local tag matching and story text assembly. Omit service calls."
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/core/tests/test_entity_fuzzy_matching.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "7d8a0599919ee36ffa2074b652c92a6925ad2f408add91837e6d423f3c86e891",
+    "destination": "source/tests/test_entity_fuzzy_matching.py",
+    "lines": 114,
+    "change": "Four database-independent test classes."
+  },
+  {
+    "component": "sentinel-story-clustering",
+    "path": "tests/test_item_level.py",
+    "commit": "34b5192614d6cc0a578af4d91ccded240f38ca67",
+    "original_sha256": "527740303c1dba998acbd7bc88a7f80c42038240f6ba624d31494fbb23721b64",
+    "destination": "source/tests/test_item_level.py",
+    "lines": 73,
+    "change": "Standalone post-optimization tests only. No model download."
+  }
+]
