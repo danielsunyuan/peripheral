@@ -18,4 +18,9 @@ for source in origins:
     value = actual[source["destination"]]
     if source["change"] == "unchanged" and value != source["original_sha256"]:
         raise SystemExit("Unrecorded source change")
+recovery = json.loads((root / "RECOVERY.json").read_text())
+for row in recovery:
+    if row["destination"] not in actual or len(bytes.fromhex(row["original_sha256"])) != 32:
+        raise SystemExit("Invalid recovery reference")
+print(f"Checked {len(recovery)} recovery references")
 print(f"Verified {len(actual)} payloads and {len(origins)} historical paths")

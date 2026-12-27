@@ -4,7 +4,20 @@ The Peripheral grouped news reports into stories, extracted events with the Open
 
 **[Open the synthetic newspaper](preview.html)** · [Explore the implementation](IMPLEMENTATION.md) · [Inspect the original source paths](PROVENANCE.json)
 
-## Try it in a minute
+## Explore a story across desks
+
+Open [the story explorer](ui/explorer/index.html) from a local checkout. Select **Nia Quill** to highlight the artist’s name, then follow a related report. The selection follows you across articles. All four reports are fictional, and the explorer runs offline.
+
+To inspect how the pipeline handles a duplicate report, run the [recovered Python example](source/recovered/README.md) from the repository root.
+
+```sh
+python3 -BS -m source.recovered.demo
+python3 -BS -m unittest source.recovered.test_historical source.recovered.test_replay
+```
+
+The replay turns four incoming reports into three distinct articles, links desks to publishers, validates quoted text and decides whether two reports belong to the same event. It then builds a knowledge graph and compares two ways of retrieving relevant passages. The [source map](RECOVERY.json) distinguishes historical code from new offline adapters.
+
+## Try the original quickstart
 
 With Python 3.10 or newer, run these commands from the repository root. The small example uses only the standard library.
 

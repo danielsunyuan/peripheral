@@ -1,5 +1,7 @@
 # Component coverage
 
+The table describes the initial five snapshots. The [additional recovery](RECOVERY.json) records 29 inputs separately because they include overlapping revisions, stashes, archive copies and design references. See the [replay guide](source/recovered/README.md) for included behavior and exclusions.
+
 Tracked counts include gitlinks. Included counts refer to unique source paths, including component notices, tests and reference modules. Excluded counts include gitlinks. New adapters, generated output and the additional EUPL text are separate.
 
 | Component | Tracked | Exact | Adapted | Included | Excluded |

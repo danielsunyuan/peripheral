@@ -1,0 +1,176 @@
+[
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_extract_bot.py / 1d007fd70",
+    "original_sha256": "44c750188a3051789cc53348340f8727459ac5e43a0f3e310f5ebce8b3ba0934",
+    "selection": "shared March confidence and placeholder logic, deduplicated"
+  },
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_extract_bot.py / 403326268",
+    "original_sha256": "fed44d761916b819e0adeb1c43d0a4f3194ebb0424f72bdf50ec91a91f895a26",
+    "selection": "March validator compared with current implementation"
+  },
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_extract_bot.py / 7767f946b",
+    "original_sha256": "54b0975ba65a18da7fba487a507bb4d539c8a127b52972d0252666f7338dcbd0",
+    "selection": "shared March confidence and placeholder logic, deduplicated"
+  },
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_extract_bot.py / d28af2633",
+    "original_sha256": "970f15088ed10ae3cfaf0b5059b3c922bd247b942a33c8b92e89e3c2945ceb5c",
+    "selection": "shared March confidence and placeholder logic, deduplicated"
+  },
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_extract_bot.py / f1a24fa6b",
+    "original_sha256": "0c61cc6d394b650dfc3a70949a38e8b4a195ef4266582042d7998c0c6c1cf010",
+    "selection": "shared March confidence and placeholder logic, deduplicated"
+  },
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_extract_bot.py / aed4e693c",
+    "original_sha256": "4cf6bf334de56cd3d4e84b6dea88ce1be2cd29fc56bb8da156943ba07bc9583e",
+    "selection": "shared March confidence and placeholder logic, deduplicated"
+  },
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_extract_bot.py / 94f58e4ee",
+    "original_sha256": "adfe92bc842f21786dd3b41a52c7d5ba79291d2ebaceb6d28397112500f2d785",
+    "selection": "shared March confidence and placeholder logic, deduplicated"
+  },
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_merge_bot.py / f8f060869",
+    "original_sha256": "d824dc50958146f2c55413995e4d165b566a379d7687802a4df46c35224e7e34",
+    "selection": "merge decisions, similarity and survivor selection"
+  },
+  {
+    "destination": "source/recovered/events.py",
+    "source": "Sentinel Core / event_memory_edge_bot.py / 8145dbad",
+    "original_sha256": "f1151c94bbb2baacec5fcf901b83a5af1afad5ba0510d21fe147b2548a6d69ca",
+    "selection": "time, entity and type comparisons"
+  },
+  {
+    "destination": "source/recovered/extraction.py",
+    "source": "Sentinel NLP / predictor.py / cc20d2d60",
+    "original_sha256": "f9d1b31d67b714c875896c16d56d5b1d220ee545af8136bc30bf973f08212483",
+    "selection": "provider initialization with injected registry, normalization and span filters without content logs"
+  },
+  {
+    "destination": "source/recovered/extraction.py",
+    "source": "Sentinel entity context / main_entity_llm.py / a3a930adb",
+    "original_sha256": "35575c7c9fa34a07e8895f277185aa9683903aaaaf471bc555ffbd5d6504c102",
+    "selection": "tag grouping and usage extraction"
+  },
+  {
+    "destination": "source/recovered/test_historical.py",
+    "source": "Sentinel Core / test_event_memory_remerge.py / 7dad22efe (untracked tree)",
+    "original_sha256": "9dc351f28463b9460d63bdf8e59bc483fac6c4726d677d4c4c399b4b9a96db0c",
+    "selection": "isolated cases with local fixtures"
+  },
+  {
+    "destination": "source/recovered/test_historical.py",
+    "source": "Sentinel Core / test_event_memory_edges.py / 7dad22efe (untracked tree)",
+    "original_sha256": "f453c339c443368fda7a8fab60c9f91b09afd608c61a710724775060ec5356e9",
+    "selection": "isolated cases with local fixtures"
+  },
+  {
+    "destination": "source/recovered/retrieval.py",
+    "source": "OpenConflict ETL / transform/embedding_system.py",
+    "original_sha256": "d004c767072ddb5869de050c530f453c65494cfa6ac9715f06dc5ea4ca5cbaa2",
+    "selection": "windowed text chunks and ranked local retrieval, with injected vectorizer and no storage client"
+  },
+  {
+    "destination": "source/recovered/retrieval.py",
+    "source": "OpenConflict ETL / models.py",
+    "original_sha256": "d8109302c6a0898ca287793595768a7b8442721be18670a3f1c4c62b02b493e3",
+    "selection": "whitespace and empty-record validation"
+  },
+  {
+    "destination": "source/recovered/retrieval.py",
+    "source": "February shelf / verify_rag_parity.py",
+    "original_sha256": "7300268e3696af9cfd299263e0f7684aa3a1dfce89f50b84fca27563f9d22ed5",
+    "selection": "behavioral reference only, new local implementation of ranking evaluation and input sizing"
+  },
+  {
+    "destination": "source/recovered/retrieval.py",
+    "source": "February shelf / backfill_sentinel_embeddings.py",
+    "original_sha256": "37baef919f371750afcbf174c5fc2d57e7b4f446a2bbf98b72236f619c068c6c",
+    "selection": "behavioral reference only, new local implementation of ranking evaluation and input sizing"
+  },
+  {
+    "destination": "source/recovered/retrieval.py",
+    "source": "February shelf / embedding_ab_test.py",
+    "original_sha256": "6d22d9978f5b1c09801358e6c179f34119b1a9c4a9291a0f49784266242abd53",
+    "selection": "behavioral reference only, new local implementation of ranking evaluation and input sizing"
+  },
+  {
+    "destination": "source/recovered/retrieval.py",
+    "source": "February shelf / tests/test_verify_rag_parity.py",
+    "original_sha256": "74efb9d98bcdfc9596b573dc43a1de2a92bebe3c7eb9e6253cb2bddcd58762d4",
+    "selection": "behavioral reference only, new local implementation of ranking evaluation and input sizing"
+  },
+  {
+    "destination": "ui/explorer/explorer.js",
+    "source": "Web staging / app/api/sentinel/entity/news/route.ts / 6c7453a4c",
+    "original_sha256": "bf272a9a1524cecd349492784528ca2533e9d9736692d639f5a76c15ae2ac7d3",
+    "selection": "Adapted presentation, entity projections, highlighting, truncation or media classification. No remote clients or map operations."
+  },
+  {
+    "destination": "ui/explorer/explorer.js",
+    "source": "Web staging / app/api/sentinel/entity/overview/route.ts / 6c7453a4c",
+    "original_sha256": "b6dfb9ed0203cead9eafce7021b433071e837d0a7940e3a15387da5f308ec8a1",
+    "selection": "Adapted presentation, entity projections, highlighting, truncation or media classification. No remote clients or map operations."
+  },
+  {
+    "destination": "ui/explorer/explorer.js",
+    "source": "Web staging / app/api/sentinel/globe-video/route.ts / 6c7453a4c",
+    "original_sha256": "9e2538fa1a1f29b39f1123ec041317b3022c3498addf66e862e92032a4ce5e0d",
+    "selection": "Adapted presentation, entity projections, highlighting, truncation or media classification. No remote clients or map operations."
+  },
+  {
+    "destination": "ui/explorer/explorer.js",
+    "source": "Web staging / app/api/sentinel/globe/route.ts / 6c7453a4c",
+    "original_sha256": "9e3546e0dc519981bf1915aec1d5610276668085183929cc7512d0506a2b05e2",
+    "selection": "Adapted presentation, entity projections, highlighting, truncation or media classification. No remote clients or map operations."
+  },
+  {
+    "destination": "ui/explorer/explorer.js",
+    "source": "Web staging / app/api/sentinel/news-item/entities/route.ts / 6c7453a4c",
+    "original_sha256": "fe842f689d44c39633768a9c16208486405f5469da8128c61d9c4676e3183efd",
+    "selection": "Adapted presentation, entity projections, highlighting, truncation or media classification. No remote clients or map operations."
+  },
+  {
+    "destination": "ui/explorer/explorer.js",
+    "source": "Web staging / app/components/GlobeView.tsx / 6c7453a4c",
+    "original_sha256": "c76af966fdde0f0de9ccc3a634930bdbfa9cadc01b1d3d55a383c72db20da88a",
+    "selection": "Adapted presentation, entity projections, highlighting, truncation or media classification. No remote clients or map operations."
+  },
+  {
+    "destination": "ui/explorer/explorer.js",
+    "source": "Web staging / app/globe-video/page.tsx / 6c7453a4c",
+    "original_sha256": "ba44b5dbb8d7337499544f213d63a5b53b2b6d3ac8f790d56c4b9a69873a547c",
+    "selection": "Adapted presentation, entity projections, highlighting, truncation or media classification. No remote clients or map operations."
+  },
+  {
+    "destination": "source/recovered/articles.py",
+    "source": "Hermes / news_item.py",
+    "original_sha256": "95ff2963cc9a2f5afeedb530d4df91e2d9db2828effcf93932d8941f03a7a382",
+    "selection": "get_hash as pure functions"
+  },
+  {
+    "destination": "source/recovered/articles.py",
+    "source": "Sentinel Core / entity_context_bot.py / 92d0d228a",
+    "original_sha256": "75252c2ecdf86e65588bfd48463d529b77a6481d754d61744beb025864c6e659",
+    "selection": "_normalize_item_tags _normalize_match_text as pure functions"
+  },
+  {
+    "destination": "source/recovered/articles.py",
+    "source": "Sentinel Core / source connector / 585d9ae8b",
+    "original_sha256": "bd09e3c1d82a394349066378e87497a464a770a2a9b8a2989305dc6d7642edd6",
+    "selection": "_compute_source_count as pure functions"
+  }
+]

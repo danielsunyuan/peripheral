@@ -38,6 +38,10 @@ Two original keyword tests failed before the local fixes. Explicit empty vocabul
 
 The [standalone example](examples/graph/README.md) adds 14 standard-library tests for extraction and graph logic. Its synthetic inputs are independent of the newspaper replay.
 
+## Additional recovered components
+
+[The recovery guide](source/recovered/README.md) covers the separate offline pipeline, including early event scoring, entity linking, retrieval evaluation and the interactive explorer. Its 30 Python cases and five JavaScript tests run independently of the suites above.
+
 ## Credits
 
 See the [component licences and upstream notices](notices/) and [source records](PROVENANCE.json).

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<title>Story explorer · The Peripheral</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ec;color:#18342e;margin:0 auto;padding:4vw;max-width:1160px;font:18px/1.55 Georgia,serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1em;border-block:1px solid;padding:.8em 0}
+header b{font-size:clamp(22px,4vw,38px);letter-spacing:-.055em}
+main{display:grid;grid-template-columns:1.65fr 1fr;gap:6vw;padding:5vw 0}
+small,footer,h3{display:block;font:600 12px/1.6 system-ui;text-transform:uppercase;letter-spacing:.09em}
+h1,h2{line-height:1.03;letter-spacing:-.045em;margin:.4em 0}h1{font-size:clamp(38px,5vw,65px)}h2{font-size:34px}
+#text{font-size:clamp(20px,2vw,25px)}mark{background:#fbe078;color:inherit}
+aside{border-left:1px solid #b9bfb2;padding-left:3vw}
+button{cursor:pointer;background:transparent;color:inherit;border:1px solid;padding:.7em 1em;font:600 15px system-ui}
+button:hover,button[aria-pressed=true]{background:#16483e;color:white}button:focus-visible{outline:3px solid #cb6a28;outline-offset:3px}
+#entities{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#related button{display:block;text-align:left;width:100%;padding:1em .5em;border:0;border-top:1px solid #b9bfb2}
+strong{display:block;font:700 20px/1.2 Georgia;margin-top:.3em}h3{margin-top:2.5em}
+@media(max-width:720px){main{display:block}aside{margin:2em 0;border:0;padding:0}footer{display:block}}
+</style></head><body>
+<header><b>The Peripheral</b><small>Story explorer / Fictional edition</small></header>
+<main><article><small id="byline"></small><h1 id="headline" tabindex="-1"></h1><p id="text"></p>
+<small>Select a name to trace it across stories</small><div id="entities"></div></article>
+<aside aria-live="polite"><small id="kind"></small><h2 id="name"></h2><p id="description"></p>
+<h3>Related reports</h3><div id="related"></div></aside></main>
+<footer>Offline edition · Four invented reports · No live feeds</footer>
+<noscript>Open this file locally with JavaScript enabled to explore the stories.</noscript>
+<script src="explorer.js"></script></body></html>
