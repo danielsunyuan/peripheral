@@ -1,6 +1,6 @@
 # The Peripheral
 
-A historical news intelligence platform that grouped reports about the same story. The service has been decommissioned. This monorepo lets you trace a fictional report from a feed entry to the front page without a network connection.
+The Peripheral grouped news reports into stories, extracted events with the OpenAI API and linked entities in a knowledge graph. The service has been decommissioned. This monorepo lets you trace a fictional report from a feed entry to the front page without a network connection.
 
 **[Open the synthetic newspaper](preview.html)** · [Explore the implementation](IMPLEMENTATION.md) · [Inspect the original source paths](PROVENANCE.json)
 
@@ -16,7 +16,21 @@ python3 -BS -m unittest discover -s examples/quickstart
 
 Two desks describe the same garden opening. A third report repeats one of them. A concert announcement mentions the same organization but belongs in a different story. The [decision trace](examples/quickstart/README.md) shows why the matcher keeps them apart.
 
-## Follow the full replay
+## OpenAI event extraction and knowledge graph
+
+The original pipeline used OpenAI Chat Completions to turn news text into event mentions. A separate worker grouped entity annotations across reports and built a graph for each story. Run both paths locally with Python 3.10 or newer. The example supplies a synthetic API response and fictional entity annotations, so it needs no API key or network connection.
+
+```sh
+python3 -BS -m examples.graph.demo
+python3 -BS -m unittest examples.graph.test_graph
+```
+
+- [Event extraction](source/worker/bots/event_extraction.py) builds the request, parses JSON, counts tokens and checks the evidence against the report. A publication timestamp alone does not establish when the event happened.
+- [Knowledge graph](source/worker/bots/knowledge_graph.py) merges repeated names and ranks the strongest pairs. In the example, “Luma Press” and “LUMA PRESS” become one node. Its edge to Nia Quill has weight **0.72** from 0.9 × 0.8. This measures co-occurrence in a story and cannot establish a real-world relationship.
+
+[Read the example and its limitations](examples/graph/README.md).
+
+## Follow the newsroom replay
 
 The main replay uses the historical clustering engine and a separate synthetic queue. Seven entries become four distinct reports after filtering and deduplication. The engine groups those into three stories, which the React template renders as a static front page. Download the repository and open `preview.html` directly to see it.
 

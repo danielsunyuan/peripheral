@@ -34,6 +34,10 @@ The offline suite passed 271 cases, including nine new replay checks and 262 cas
 
 Two original keyword tests failed before the local fixes. Explicit empty vocabularies now stay empty and zero centroids no longer produce arbitrary terms. The HTML normalizer now supplies regex flags by name to avoid accidentally limiting replacements. Original checkouts are unchanged. See PROVENANCE.json for other differences, including excluded network paths, empty demonym tables and dependency adapters.
 
+## Event and graph replay
+
+The [standalone example](examples/graph/README.md) adds 14 standard-library tests for extraction and graph logic. Its synthetic inputs are independent of the newspaper replay.
+
 ## Credits
 
 See the [component licences and upstream notices](notices/) and [source records](PROVENANCE.json).

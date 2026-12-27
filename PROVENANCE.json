@@ -412,5 +412,23 @@
     "destination": "source/tests/test_item_level.py",
     "lines": 73,
     "change": "Standalone post-optimization tests only. No model download."
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/bots/event_memory_extract_bot.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "38a0fd76a09a9e82ec57df8ac5d58dfd4380ed40f71a4124e8b598c89451a7cb",
+    "destination": "source/worker/bots/event_extraction.py",
+    "lines": 125,
+    "change": "Retain response parsing, token accounting and validation. New injected request adapter and evidence checks. Omit live transport, operational configuration and storage."
+  },
+  {
+    "component": "sentinel-core",
+    "path": "src/worker/worker/bots/knowledge_graph_bot.py",
+    "commit": "8145dbad6b02fa5409b6129fec9f25ad45d0bd97",
+    "original_sha256": "2bc7a43dee706f55ce1a6a0475bc993084344ac87d17a362fe2d7cc5ad7f5fc0",
+    "destination": "source/worker/bots/knowledge_graph.py",
+    "lines": 61,
+    "change": "Retain entity merging, ranking and weighted co-occurrence. Cap both categories at eight and omit location data, persistence and runtime metadata."
   }
 ]
